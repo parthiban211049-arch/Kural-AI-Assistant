@@ -1,0 +1,42 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.kural.agent" android:versionCode="17" android:versionName="5.3">
+<uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="com.android.alarm.permission.SET_ALARM"/>
+<uses-permission android:name="android.permission.RECORD_AUDIO"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
+<uses-permission android:name="android.permission.WAKE_LOCK"/>
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+<uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
+<queries>
+<intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent>
+<intent><action android:name="android.intent.action.TTS_SERVICE"/></intent>
+<package android:name="com.google.android.youtube"/>
+<package android:name="com.whatsapp"/>
+<package android:name="com.instagram.android"/>
+<package android:name="com.google.android.apps.maps"/>
+<package android:name="com.spotify.music"/>
+<package android:name="com.android.chrome"/>
+<package android:name="com.openai.chatgpt"/>
+<package android:name="com.google.android.gm"/>
+</queries>
+<application android:label="Kural Agent" android:icon="@drawable/kural" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false" android:usesCleartextTraffic="false">
+<activity android:name="org.example.kural.Capture" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="org.example.kural.agent.capture" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+<service android:name="org.example.kural.Recorder" android:exported="false" android:foregroundServiceType="mediaProjection"/>
+<service android:name="org.example.kural.ScreenControl" android:label="Kural Agent controls" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true">
+<intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+<meta-data android:name="android.accessibilityservice" android:resource="@xml/search_access"/>
+</service>
+<service android:name="org.example.kural.Wake" android:exported="false" android:foregroundServiceType="microphone"/>
+<activity android:name="org.example.kural.ReadBack" android:label="Read with Kural" android:exported="true" android:excludeFromRecents="true">
+<intent-filter><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="text/plain"/></intent-filter>
+</activity>
+<activity android:name="org.example.kural.Repairs" android:exported="false"/>
+<activity android:name="org.example.kural.SelfTest" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="stateAlwaysHidden"/>
+<activity android:name="org.example.kural.Probe" android:exported="false"/>
+<activity android:name="org.example.kural.Bridge" android:exported="false" android:excludeFromRecents="true"/>
+<activity android:name="org.example.kural.Friend" android:exported="false" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|keyboardHidden"/>
+<activity android:name="org.example.kural.Main" android:exported="true" android:windowSoftInputMode="adjustResize">
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity></application></manifest>

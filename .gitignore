@@ -1,35 +1,35 @@
-# Gradle files
-.gradle/
-build/
-.kotlin/
-
-# Local configuration file (sdk path, etc)
-local.properties
-
-# Log/OS Files
-*.log
-
-# Android Studio generated files and folders
-captures/
-.externalNativeBuild/
-.cxx/
-*.aab
-*.apk
-output-metadata.json
-
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
-
-# Keystore files
+# Private credentials, local configuration and signing material
+.env
+.env.*
+.pass
 *.jks
 *.keystore
-
-# Google Services (e.g. APIs or Firebase)
+*.p12
+*.pfx
+*.pem
+*.key
+local.properties
+key.properties
 google-services.json
-
-# Android Profiling
-*.hprof
+credentials*.json
+secrets*
+env[0-9]*
+# Generated and downloaded files
+/out/
+/build/
+/deps/
+/sdk/
+.gradle/
+.idea/
+*.apk
+*.aab
+*.idsig
+*.zip
+*.log
+*.db
+*.sqlite*
+__pycache__/
+*.pyc
+.DS_Store
+Kural-Self-Test*.txt
+Kural-*-Tests.txt

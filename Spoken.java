@@ -1,0 +1,57 @@
+package org.example.kural;
+final class Spoken {
+ static String translate(String s,boolean ta){switch(s){
+case Reply.repeat:return ta?"நீங்க சொன்னது புரியல. மறுபடியும் சொல்லுங்க.":"I didn't understand. Please say that again.";
+case Reply.examples:return ta?"சின்ன கட்டளையா சொல்லுங்க. உதாரணத்துக்கு ஓபன் குரோம். உதவி வேணும்னா ஹெல்ப் சொல்லுங்க.":"Try a short command like open Chrome. Say help for examples.";
+case Reply.appName:return ta?"எந்த செயலின்னு புரியல. ஓபன் குரோம் அல்லது ஓபன் யூடியூப் சொல்லிப் பாருங்க.":"I couldn't match the app name. Try open Chrome or open YouTube.";
+case Reply.quiet:return ta?"கட்டளை தெளிவா கேட்கல. மறுபடியும் ஹே குரல் சொல்லுங்க.":"I didn't hear a clear command. Say Hey Kural to try again.";
+case Reply.access:return ta?"திரையைக் கட்டுப்படுத்த அனுமதி தேவை. குரல் வாய்ஸ் கண்ட்ரோல்ஸ் ஆன் பண்ணுங்க.":"I need accessibility access. Enable Kural voice controls.";
+case Reply.unlock:return ta?"போன் பூட்டியிருக்கு. திறந்துட்டு மறுபடியும் சொல்லுங்க.":"Your phone is locked. Unlock it and try again.";
+case Reply.wrong:return ta?"நீங்க சொன்ன செயலி இப்ப திரையில இல்ல. வெளியே போக கோ ஹோம் சொல்லுங்க.":"That app isn't on screen. Say go home to leave the current app.";
+case Reply.first:return ta?"தேட வார்த்தைகள் இல்லை. டைப் சொல்லிட்டு தேட வேண்டியதை சொல்லுங்க.":"No search is ready. Say type, then tell me what to search for.";
+case Reply.changed:return ta?"தேடல் பெட்டி அல்லது வார்த்தைகள் மாறியிருக்கு. நான் தேடலை தொடங்கல. மறுபடியும் டைப் சொல்லுங்க.":"The search field or text changed. I didn't submit. Say type again.";
+case Reply.key:return ta?"இந்தப் பக்கத்துல தேடலை தொடங்க முடியல. கீபோர்டுல தேடல் பட்டனைத் தட்டுங்க.":"I couldn't submit from this page. Tap the search key on your keyboard.";
+case Reply.tryAgain:return ta?"முகப்புத் திரைக்குப் போக முடியல. ஹோம் பட்டனை அழுத்துங்க.":"Android couldn't go home. Try pressing Home.";
+case Reply.cloud:return ta?"கிளவுட் சாட் ஆஃப் ஆயிருக்கு. கிளவுட் செட்டப்புல ஆன் பண்ணிட்டு மறுபடியும் தொடங்குங்க.":"Cloud chat is off. Enable voice chat in cloud setup and restart listening.";
+case Reply.install:return ta?"பதில் வாசிக்க ஆங்கிலக் குரலை போன்ல பதிவிறக்கம் பண்ணுங்க.":"I need an offline English voice to read chat replies.";
+case Reply.blocked:return ta?"நேரடியாக திறக்க முடியல. அறிவிப்பைத் தட்டுங்க.":"I couldn't open it directly. Tap the notification.";
+case Reply.launchPermission:return ta?"நேரடியாக திறக்க அனுமதி இல்லை. அறிவிப்பைத் தட்டுங்க.":"Direct launch is off. Tap the notification to open the app.";
+case Reply.lockedLaunch:return ta?"திரையைத் திறந்து அறிவிப்பைத் தட்டுங்க.":"The screen is off or locked. Unlock and tap the notification.";
+case Reply.webFallback:return ta?"செயலியைக் கண்டுபிடிக்க முடியல. இணையதளத்தை திறக்க முயற்சி செய்றேன்.":"I couldn't find the app. I'll try its website.";
+case Reply.auth:return ta?"சர்வர் அனுமதி தரல. கிளவுட் டோக்கனை சரிபாருங்க.":"The server denied access. Check your cloud token.";
+case Reply.limit:return ta?"சர்வர் இப்ப கோரிக்கைகளை கட்டுப்படுத்துது. கொஞ்ச நேரம் கழிச்சு முயற்சி பண்ணுங்க.":"The server is limiting requests. Try again later.";
+case Reply.network:return ta?"சர்வரை தொடர்பு கொள்ள முடியல. இணைய இணைப்பையும் சர்வர் முகவரியையும் சரிபாருங்க.":"I couldn't reach the server. Check the internet connection and server address.";
+case Reply.timeout:return ta?"சர்வர்ல இருந்து பதில் வர தாமதம் ஆகுது. கொஞ்ச நேரம் கழிச்சு முயற்சி பண்ணுங்க.":"The server took too long. Please try again later.";
+case Reply.provider:return ta?"பதில் கிடைக்கல. சர்வர் மற்றும் மாடல் அமைப்புகளை சரிபாருங்க.":"I couldn't get a reply. Check the server and model settings.";
+case Reply.screenFail:return ta?"இந்தத் திரையைக் கட்டுப்படுத்த முடியல. அனுமதியை சரிபார்த்து மறுபடியும் முயற்சி பண்ணுங்க.":"I couldn't control this screen. Check accessibility and try again.";
+case Reply.noVoice:return ta?"பதிலை வாசிக்க முடியல. ஆங்கிலக் குரல் அமைப்பை சரிபாருங்க.":"I couldn't read the answer. Check your English voice settings.";
+case Reply.swipeFailed:return ta?"ஸ்வைப் பண்ண முடியல. மறுபடியும் முயற்சி பண்ணுங்க.":"The swipe did not finish. Try again.";
+case Reply.backFailed:return ta?"இந்தத் திரையில பின்னாடி போக முடியல.":"I could not go back on this screen.";
+case Reply.chromeOnly:return ta?"இந்தத் திரையில முன்னாடி போகும் பட்டன் கிடைக்கல.":"I could not find a forward navigation button on this screen.";
+case Reply.noForward:return ta?"முன்னாடி போக முடியல. குரோம் மெனுவில் முன்னோக்கி அம்புக்குறியைப் பாருங்க.":"I could not use Forward. Check the forward arrow in the Chrome menu.";
+case Reply.captureFail:return ta?"இந்தத் திரையைப் படம் எடுக்க முடியல.":"Android could not capture this screen.";
+case Reply.touch:return ta?"இதை நீங்களே திரையில் தொடுங்க.":"For this action use the screen directly.";
+case Reply.pasteFail:return ta?"எழுத வேண்டிய இடத்தை முதலில் தொடுங்க.":"Tap an editable text field first. Check that the clipboard has text.";
+case Reply.copyFail:return ta?"முதலில் நகலெடுக்க வேண்டிய எழுத்துகளை தேர்வு செய்யுங்க.":"Select the text first. This app must support copying.";
+case Reply.focus:return ta?"முதலில் எழுத்துப் பெட்டியை தொடுங்க.":"Tap the text field first.";
+case Reply.noButton:return ta?"பட்டன் கிடைக்கல. க்ளிக் சொல்லிட்டு சரியான பெயரைச் சொல்லுங்க.":"I could not find that button. Say click, then its exact label.";
+case Reply.ambiguous:return ta?"ஒரே பெயரில் பல பட்டன்கள் இருக்கு. தேவையானதை தொடுங்க.":"Several buttons match. Tap the one you want.";
+case Reply.notRecording:return ta?"இப்போது பதிவு நடக்கவில்லை.":"There is no recording in progress.";
+case Reply.approveVideo:return ta?"பதிவு செய்ய திரையில் அனுமதி கொடுங்க.":"Confirm screen recording on your phone.";
+case Reply.sayLabel:return ta?"பட்டன் பெயரைச் சொல்லுங்க.":"Say the button name.";
+case Reply.sayApp:return ta?"செயலி பெயரைச் சொல்லுங்க.":"Say the app name.";
+case Reply.appNumber:return ta?"மை ஆப்ஸ் பட்டியலில் இருக்கும் எண்ணை ஓபன் ஆப் சொல்லி ஒவ்வொரு இலக்கமா சொல்லுங்க.":"Try saying open app followed by the digits in My apps.";
+case Reply.recordingOn:return ta?"ஏற்கனவே பதிவு நடக்குது.":"Screen recording is already active.";
+case Reply.dictate:return ta?"என்ன டைப் பண்ணணும்?":"What should I type?";
+case Reply.dictRetry:return ta?"சரியா கேட்கல. மறுபடியும் சொல்லுங்க.":"I missed that. Please repeat your words.";
+case Reply.dictTimeout:return ta?"கேட்கல. மறுபடியும் ஹே குரல் டைப் சொல்லுங்க.":"I didn't hear anything. Say Hey Kural, type again.";
+case Reply.miss:return ta?"எந்த இடத்துல டைப் பண்ணணுமோ அதைத் தொட்டு மறுபடியும் டைப் சொல்லுங்க.":"Tap the text box you want, then say type again.";
+case Reply.noEdit:return ta?"இங்க டைப் செய்ய முடியல. கீபோர்டு மைக் பயன்படுத்திப் பாருங்க.":"This field does not support voice editing. Try the keyboard microphone.";
+case Reply.privateField:return ta?"ரகசிய விவரங்களை நீங்களே டைப் பண்ணுங்க.":"Please enter private details manually.";
+case Reply.typed:return ta?"டைப் பண்ணிட்டேன். சரியா இருக்கான்னு பாருங்க.":"Typed. Please check the text.";
+case Reply.verifyEdit:return ta?"டைப் ஆனதா உறுதி செய்ய முடியல. சரிபாருங்க.":"I could not verify the edit. Check the text before trying again.";
+case Reply.moved:return ta?"திரை மாறிடுச்சு. மறுபடியும் டைப் சொல்லுங்க.":"The screen or text box changed. Say type again.";
+case Reply.noRead:return ta?"இங்க படிக்க முடியல. எழுத்துக்களை நீங்களே தேர்வு செய்யுங்க.":"I can't read that here. Try selecting the text manually.";
+case Reply.fromLabel:return ta?"எந்த வார்த்தையிலிருந்து தேர்வு செய்யணும்?":"Which words should I select from?";
+default:return s;}}
+}
